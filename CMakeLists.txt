@@ -38,6 +38,9 @@ if (NOT glm_FOUND)
     FetchContent_MakeAvailable(glm)
 endif()
 
-add_executable(VulkanTest main.cpp)
+include_directories(includes)
+
+add_executable(VulkanTest main.cpp
+        includes/stb_image.h)
 
 target_link_libraries(VulkanTest PRIVATE glfw Vulkan::Vulkan glm::glm)
